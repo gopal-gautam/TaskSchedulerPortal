@@ -1,0 +1,30 @@
+﻿@model List<TaskRun>
+
+<h1>Task Runs</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>When</th>
+            <th>Task</th>
+            <th>Status</th>
+            <th>Result</th>
+            <th>By</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var r in Model)
+        {
+            <tr>
+                <td><a href="/Runs/Details/@r.Id">@r.RequestedUtc.ToLocalTime()</a></td>
+                <td>
+                    <div class="title">@r.PublishedTaskName</div>
+                    <div class="muted mono">@r.TaskPath</div>
+                </td>
+                <td>@r.Status</td>
+                <td class="mono">@r.LastTaskResult</td>
+                <td>@r.TriggeredBy</td>
+            </tr>
+        }
+    </tbody>
+</table>

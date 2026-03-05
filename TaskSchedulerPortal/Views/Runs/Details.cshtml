@@ -1,0 +1,21 @@
+﻿@model TaskRun
+
+<h1>Run Details</h1>
+
+<ul>
+    <li><strong>RunId:</strong> <span class="mono">@Model.Id</span></li>
+    <li><strong>Task:</strong> @Model.PublishedTaskName</li>
+    <li><strong>TaskPath:</strong> <span class="mono">@Model.TaskPath</span></li>
+    <li><strong>Status:</strong> @Model.Status</li>
+    <li><strong>Requested:</strong> @Model.RequestedUtc.ToLocalTime()</li>
+    <li><strong>Started:</strong> @(Model.StartedUtc?.ToLocalTime().ToString() ?? "-")</li>
+    <li><strong>Completed:</strong> @(Model.CompletedUtc?.ToLocalTime().ToString() ?? "-")</li>
+    <li><strong>LastTaskResult:</strong> <span class="mono">@Model.LastTaskResult</span></li>
+    <li><strong>WasSuccessByPolicy:</strong> @(Model.WasSuccessByPolicy?.ToString() ?? "-")</li>
+    <li><strong>TriggeredBy:</strong> @Model.TriggeredBy</li>
+    <li><strong>Source:</strong> @Model.TriggerSource</li>
+</ul>
+
+<div class="note">
+    <strong>Message:</strong> @Model.Message
+</div>

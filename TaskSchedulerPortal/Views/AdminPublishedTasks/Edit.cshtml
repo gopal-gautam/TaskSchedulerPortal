@@ -1,0 +1,41 @@
+﻿@model PublishedTaskEditVm
+
+<h1>Edit Published Task</h1>
+
+<form method="post">
+    @Html.AntiForgeryToken()
+
+    <label>Name</label>
+    <input asp-for="Name" />
+    <span asp-validation-for="Name"></span>
+
+    <label>Description</label>
+    <textarea asp-for="Description"></textarea>
+
+    <label>Task Path</label>
+    <input asp-for="TaskPath" />
+
+    <label>Cooldown (seconds)</label>
+    <input asp-for="CooldownSeconds" type="number" />
+
+    <label>Success Return Code</label>
+    <input asp-for="SuccessReturnCode" type="number" />
+
+    <label>Require Admin To Run</label>
+    <input asp-for="RequireAdminToRun" type="checkbox" />
+
+    <label>Enabled</label>
+    <input asp-for="IsEnabled" type="checkbox" />
+
+    <label>Allowed Users (CSV)</label>
+    <input asp-for="AllowedUsersCsv" />
+
+    <div style="margin-top:12px;">
+        <button type="submit">Save</button>
+        <a href="/admin/published-tasks">Back</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,23 @@
+﻿@model PublishedTask
+
+<h1>@Model.Name</h1>
+
+<p class="muted">@Model.Description</p>
+
+<ul>
+    <li><strong>TaskPath:</strong> <span class="mono">@Model.TaskPath</span></li>
+    <li><strong>Enabled:</strong> @Model.IsEnabled</li>
+    <li><strong>Cooldown:</strong> @Model.CooldownSeconds seconds</li>
+    <li><strong>SuccessReturnCode:</strong> @Model.SuccessReturnCode</li>
+    <li><strong>RequireAdminToRun:</strong> @Model.RequireAdminToRun</li>
+    <li><strong>AllowedUsers:</strong> @(Model.AllowedUsers.Any() ? string.Join(", ", Model.AllowedUsers) : "(everyone)")</li>
+</ul>
+
+<p>
+    <a href="/admin/published-tasks/@Model.Id/edit">Edit</a>
+</p>
+
+<form method="post" action="/admin/published-tasks/@Model.Id/delete" onsubmit="return confirm('Delete this published task?');">
+    @Html.AntiForgeryToken()
+    <button type="submit">Delete</button>
+</form>

@@ -1,0 +1,44 @@
+﻿@model PublishedTaskEditVm
+
+<h1>Create Published Task</h1>
+
+<form method="post">
+    @Html.AntiForgeryToken()
+
+    <label>Name</label>
+    <input asp-for="Name" />
+    <span asp-validation-for="Name"></span>
+
+    <label>Description</label>
+    <textarea asp-for="Description"></textarea>
+
+    <label>Task Path</label>
+    <input asp-for="TaskPath" />
+    <span class="muted">Example: \Company\ProcessOrders</span>
+
+    <label>Cooldown (seconds)</label>
+    <input asp-for="CooldownSeconds" type="number" />
+
+    <label>Success Return Code</label>
+    <input asp-for="SuccessReturnCode" type="number" />
+    <span class="muted">Default is 0. Admin can override per task.</span>
+
+    <label>Require Admin To Run</label>
+    <input asp-for="RequireAdminToRun" type="checkbox" />
+
+    <label>Enabled</label>
+    <input asp-for="IsEnabled" type="checkbox" />
+
+    <label>Allowed Users (CSV)</label>
+    <input asp-for="AllowedUsersCsv" />
+    <span class="muted">Optional. Leave blank to allow everyone.</span>
+
+    <div style="margin-top:12px;">
+        <button type="submit">Create</button>
+        <a href="/admin/published-tasks">Cancel</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,31 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Task Scheduler Portal</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <header class="topbar">
+        <div class="container">
+            <a href="/" class="brand">Task Scheduler Portal</a>
+            <nav>
+                <a href="/">Tasks</a>
+                <a href="/Runs">Runs</a>
+                <a href="/admin/published-tasks">Admin</a>
+                @if (User.Identity != null && User.Identity.IsAuthenticated)
+                {
+                    <a href="/admin/logout">Logout (@User.Identity.Name)</a>
+                }
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        @RenderBody()
+    </main>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

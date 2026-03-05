@@ -1,0 +1,39 @@
+﻿@model List<PublishedTask>
+
+<h1>Available Tasks</h1>
+
+@if (!Model.Any())
+{
+    <p>No tasks published.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Task Path</th>
+                <th>Cooldown</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var t in Model)
+            {
+                <tr>
+                    <td>
+                        <div class="title">@t.Name</div>
+                        <div class="muted">@t.Description</div>
+                    </td>
+                    <td class="mono">@t.TaskPath</td>
+                    <td>@t.CooldownSeconds s</td>
+                    <td>
+                        <form method="post" action="/api/trigger/@t.Id" onsubmit="return confirm('Run task now?');">
+                            <button type="submit">Run</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

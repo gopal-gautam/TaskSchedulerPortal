@@ -1,0 +1,83 @@
+﻿@model List<TaskSchedulerPortal.Domain.WindowsTaskInfo>
+
+<h2>Windows Scheduled Tasks</h2>
+
+<table class="table">
+
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Path</th>
+            <th>Status</th>
+            <th>Last Run</th>
+            <th>Last Result</th>
+            <th>Cooldown</th>
+            <th>Publish</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach (var task in Model)
+        {
+            <tr>
+
+                <td>@task.Name</td>
+                <td style="font-family:monospace">@task.Path</td>
+
+                <td>
+                    @if (task.State == "Running")
+                    {
+                        <span style="color:green">Running</span>
+                    }
+                    else
+                    {
+                        <span>Idle</span>
+                    }
+                </td>
+
+                <td>@task.LastRun</td>
+
+                <td>@task.Duration</td>
+
+                <td>@task.LastResult</td>
+
+                <td>
+                    @if (task.IsPublished)
+                    {
+                        @if (task.CooldownRemaining != null)
+                        {
+                            <span>@task.CooldownRemaining</span>
+                        }
+                        else
+                        {
+                            <span>-</span>
+                        }
+                    }
+                </td>
+
+                <td>
+
+                    @if (task.IsPublished)
+                    {
+                        <form method="post" action="/admin/tasks/unpublish">
+                            <input type="hidden" name="path" value="@task.Path" />
+                            <button>Unpublish</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <form method="post" action="/admin/tasks/publish">
+                            <input type="hidden" name="path" value="@task.Path" />
+                            <button>Publish</button>
+                        </form>
+                    }
+
+                </td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>

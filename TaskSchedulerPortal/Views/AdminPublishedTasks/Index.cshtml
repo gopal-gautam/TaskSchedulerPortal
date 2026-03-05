@@ -1,0 +1,32 @@
+﻿@model List<PublishedTask>
+
+<h1>Admin: Published Tasks</h1>
+
+<p><a href="/admin/published-tasks/create">Create New</a></p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Enabled</th>
+            <th>Cooldown</th>
+            <th>Success Code</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var t in Model)
+        {
+            <tr>
+                <td>
+                    <div class="title"><a href="/admin/published-tasks/@t.Id">@t.Name</a></div>
+                    <div class="muted mono">@t.TaskPath</div>
+                </td>
+                <td>@t.IsEnabled</td>
+                <td>@t.CooldownSeconds s</td>
+                <td>@t.SuccessReturnCode</td>
+                <td><a href="/admin/published-tasks/@t.Id/edit">Edit</a></td>
+            </tr>
+        }
+    </tbody>
+</table>
